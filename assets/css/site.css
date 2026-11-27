@@ -460,3 +460,73 @@ footer .areas-list{display:flex;flex-wrap:wrap;gap:6px 14px}
 .ask-card h3{font-size:34px}
 .ask-card p{color:var(--steel-lt)}
 .ask-card .foot{justify-content:flex-start}
+
+/* ================================================================
+   Light content sections — white & gray like nukarco.us.
+   The home hero, closing band and footer stay dark for contrast.
+   ================================================================ */
+main>section:not(.hero):not(.closer),.stats{
+  --bg:#ffffff;--ink:#f4f4f5;--panel:#ffffff;--field:#ffffff;--black:#eceef0;
+  --line:#e2e3e5;--line-2:#cfd1d5;--mist:#2b2e33;--steel-lt:#555a61;--steel:#6f737a;--steel-dk:#9a9ea5;
+  --red-soft:#fbe9e7;--green:#1d7a3e;--green-bg:#e3f3e8;--amber:#9a6400;--amber-bg:#fdf1d8;--text:#16181b;
+  color-scheme:light;color:var(--mist)}
+main>section:not(.hero):not(.closer) :is(h1,h2,h3,summary,.specs dd,.rate b,.ccard b,.included li b,.faq-aside .help a),
+.stats .stat b{color:var(--text)}
+main>section:not(.hero):not(.closer) :is(input,select,textarea){color:var(--text);background:#fff}
+main>section:not(.hero):not(.closer) :is(input,select,textarea):focus{background:#fff}
+main>section:not(.hero):not(.closer) .btn-ghost{color:var(--text);background:#fff;border-color:#cfd1d5}
+main>section:not(.hero):not(.closer) .btn-ghost:hover{border-color:var(--text)}
+
+/* Alternating white / light gray bands */
+:where(main>section){background:#fff}
+.stats{background:#fff}
+.how{background:#f4f4f5}
+.fleet-sec{background:#fff}
+.included-sec{background:#f4f4f5}
+.why{background:#fff}
+.req-sec{background:#f4f4f5}
+.apply{background:#fff}
+.serve{background:#eceef0}
+.faq-sec{background:#fff}
+
+/* Cards on light */
+.step{background:#fff;box-shadow:0 18px 40px -28px rgba(22,24,27,.35)}
+.vehicle{box-shadow:0 18px 40px -30px rgba(22,24,27,.35)}
+.vehicle:hover{box-shadow:0 30px 60px -30px rgba(22,24,27,.45);border-color:#cfd1d5}
+.vehicle .pic{background:radial-gradient(70% 55% at 50% 78%,#fff,transparent 70%),linear-gradient(180deg,#f7f7f8,#e3e4e7)}
+.vehicle .pic::after{background:rgba(0,0,0,.28)}
+.vehicle .num{color:rgba(22,24,27,.06)}
+.badge.alt{background:#fff;color:#2b2e33;border:1px solid #d6d8db}
+.included ul{background:#fff}
+.req{background:#fff;box-shadow:0 18px 40px -30px rgba(22,24,27,.3)}
+.seg-card{background:#fff}
+.seg-card:hover{background:linear-gradient(180deg,#fbe9e7,#fff)}
+.calc .l{background:linear-gradient(135deg,#fff,#f4f4f5)}
+.formwrap{background:#fff}
+.apply .formwrap{border-left:1px solid #e2e3e5}
+.thanks{border-color:rgba(29,122,62,.3)}
+.ask-card{background:linear-gradient(160deg,#fbe9e7,#fff);border-color:#f0c4bf}
+.ccard{box-shadow:0 18px 40px -32px rgba(22,24,27,.35)}
+.contact-main .side{background:#f4f4f5}
+.contact-main iframe{filter:none}
+.value{background:#f4f4f5}
+.story .art{background:radial-gradient(70% 70% at 50% 40%,rgba(201,13,0,.22),transparent 70%),linear-gradient(180deg,#1c1e22,#0b0c0e)}
+
+/* Interior page heroes: light gray */
+.page-hero{background:radial-gradient(55% 90% at 90% 0%,rgba(201,13,0,.10),transparent 60%),linear-gradient(180deg,#eceef0,#fff)}
+.page-hero::before{background-image:linear-gradient(rgba(22,24,27,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(22,24,27,.04) 1px,transparent 1px)}
+.page-hero h1{background:none;color:var(--text)}
+.page-hero h1 .red{color:transparent}
+
+.btn-white,.btn-white:hover{color:#16181b}
+.why{color:#16181b}
+.story .copy p strong{color:#16181b}
+.feature .ic{background:#16181b}
+.seg input:checked+label{color:#9e0a00;font-weight:800}
+/* White header like nukarco.us */
+header.nav{background:rgba(255,255,255,.96);border-bottom:1px solid #e2e3e5}
+header.nav::after{opacity:1}
+.links a{color:#2b2e33}
+.links a[aria-current="page"]:not(.btn){color:#16181b}
+.menu-btn{color:#16181b;border-color:#cfd1d5}
+@media (max-width:960px){.links{background:#fff}.links a{border-bottom-color:#e2e3e5}}
