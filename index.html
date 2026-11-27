@@ -197,7 +197,7 @@
   <div class="tiles">
     <div class="wrap">
       <a class="tile" href="#apply"><span class="ic"><svg><use href="#i-doc"/></svg></span><span><b>Apply online</b><span>About 60 seconds, no payment</span></span><svg class="go"><use href="#i-arrow"/></svg></a>
-      <a class="tile" href="#fleet"><span class="ic"><svg><use href="#i-car"/></svg></span><span><b>Browse the fleet</b><span>Sedans, hybrids &amp; cargo vans</span></span><svg class="go"><use href="#i-arrow"/></svg></a>
+      <a class="tile" href="#fleet"><span class="ic"><svg><use href="#i-car"/></svg></span><span><b>Browse the fleet</b><span>Sedans, hybrids, SUVs &amp; vans</span></span><svg class="go"><use href="#i-arrow"/></svg></a>
       <a class="tile" href="https://nukarco.github.io/CALCULATORS/nukar-courier.html" target="_blank" rel="noopener"><span class="ic"><svg><use href="#i-calc"/></svg></span><span><b>Run your numbers</b><span>Courier revenue calculator</span></span><svg class="go"><use href="#i-arrow"/></svg></a>
     </div>
   </div>
@@ -235,34 +235,41 @@
         <p class="lede">Every vehicle is inspected, serviced and matched to the work you do. Availability changes weekly — apply and we'll confirm what's on the lot.</p>
       </div>
       <div class="fleet">
-        <article class="vehicle">
-          <div class="pic"><span class="num">01</span><div class="badges"><span class="badge">Rideshare</span><span class="badge alt">Delivery</span></div>
-            <svg viewBox="0 0 640 220" role="img" aria-label="Midsize sedan"><use href="#sedan"/></svg></div>
+        <article class="vehicle" id="fusion">
+          <div class="pic"><span class="num">01</span><div class="badges"><span class="badge ">Rideshare</span><span class="badge alt">Delivery</span></div>
+            <svg viewBox="0 0 640 220" aria-hidden="true"><use href="#sedan"/></svg>
+            <img class="photo" data-photo="assets/img/vehicles/ford-fusion-white" alt="White Ford Fusion sedan" loading="lazy"></div>
           <div class="body">
-            <div><div class="cls">Class A · Passenger</div><h3 style="margin-top:6px">Midsize Sedan</h3></div>
+            <div><div class="cls">Sedan · Passenger</div><h3 style="margin-top:6px">Ford Fusion</h3></div>
+            <div class="swatches"><span>Colors</span><button type="button" class="sw on" data-photo="assets/img/vehicles/ford-fusion-white" data-alt="White Ford Fusion sedan" aria-label="White" aria-pressed="true" style="--c:#f4f4f5"></button><button type="button" class="sw" data-photo="assets/img/vehicles/ford-fusion-black" data-alt="Black Ford Fusion sedan" aria-label="Black" aria-pressed="false" style="--c:#1d1f24"></button></div>
             <dl class="specs"><div><dt>Seats</dt><dd>5</dd></div><div><dt>Fuel</dt><dd>Gas</dd></div><div><dt>Best for</dt><dd>Rideshare</dd></div></dl>
             <div class="foot"><div class="rate"><small>From</small><b data-price="priceSedan"><span class="amt"></span><i>/wk</i></b></div><a href="#apply" class="btn btn-red">Rent now</a></div>
           </div>
         </article>
-        <article class="vehicle">
+        <article class="vehicle" id="prius">
           <div class="pic"><span class="num">02</span><div class="badges"><span class="badge amb">Hybrid</span><span class="badge alt">Low fuel cost</span></div>
-            <svg viewBox="0 0 640 220" role="img" aria-label="Hybrid hatchback" style="--paint:url(#paint-silver)"><use href="#hatch"/></svg></div>
+            <svg viewBox="0 0 640 220" aria-hidden="true"><use href="#hatch"/></svg>
+            <img class="photo crop-bars" data-photo="assets/img/vehicles/toyota-prius-v" alt="Gray Toyota Prius v hybrid wagon" loading="lazy"></div>
           <div class="body">
-            <div><div class="cls">Class H · High mileage</div><h3 style="margin-top:6px">Hybrid Hatchback</h3></div>
+            <div><div class="cls">Hybrid · High mileage</div><h3 style="margin-top:6px">Toyota Prius v</h3></div>
+            
             <dl class="specs"><div><dt>Seats</dt><dd>5</dd></div><div><dt>Fuel</dt><dd>Hybrid</dd></div><div><dt>Best for</dt><dd>All-day</dd></div></dl>
             <div class="foot"><div class="rate"><small>From</small><b data-price="priceHybrid"><span class="amt"></span><i>/wk</i></b></div><a href="#apply" class="btn btn-red">Rent now</a></div>
           </div>
         </article>
-        <article class="vehicle">
-          <div class="pic"><span class="num">03</span><div class="badges"><span class="badge">Courier</span><span class="badge alt">Cargo</span></div>
-            <svg viewBox="0 0 640 220" role="img" aria-label="Cargo van"><use href="#van"/></svg></div>
+        <article class="vehicle" id="transit">
+          <div class="pic"><span class="num">03</span><div class="badges"><span class="badge ">Courier</span><span class="badge alt">Cargo</span></div>
+            <svg viewBox="0 0 640 220" aria-hidden="true"><use href="#van"/></svg>
+            <img class="photo" data-photo="assets/img/vehicles/ford-transit" alt="White Ford Transit cargo van" loading="lazy" style="object-position:50% 85%"></div>
           <div class="body">
-            <div><div class="cls">Class C · Cargo</div><h3 style="margin-top:6px">Cargo Van</h3></div>
+            <div><div class="cls">Cargo van · Courier</div><h3 style="margin-top:6px">Ford Transit</h3></div>
+            
             <dl class="specs"><div><dt>Seats</dt><dd>2</dd></div><div><dt>Cargo</dt><dd>Full-size</dd></div><div><dt>Best for</dt><dd>Routes</dd></div></dl>
             <div class="foot"><div class="rate"><small>From</small><b data-price="priceVan"><span class="amt"></span><i>/wk</i></b></div><a href="#apply" class="btn btn-red">Rent now</a></div>
           </div>
         </article>
       </div>
+    </div>
       <div class="cta-row" style="justify-content:center;margin-top:44px"><a href="vehicles.html" class="btn btn-ghost">See all vehicles <svg class="arr"><use href="#i-arrow"/></svg></a></div>
     </div>
   </section>

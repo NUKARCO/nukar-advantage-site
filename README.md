@@ -23,6 +23,21 @@ Open **`assets/js/config.js`**. Phone, email, address, prices, legal name and li
 - **Office hours:** the hours tables are in the footer of each page and on `contact.html`.
 - **Service areas:** the "Areas we serve" list is in each page's footer.
 
+## Vehicle photos
+
+Put photos in `assets/img/vehicles/` with these names (`.jpg`, `.jpeg`, `.png` or `.webp` all work). Until a file is there, the card shows a drawn illustration instead.
+
+| File name | Vehicle |
+|---|---|
+| `ford-fusion-white` | Ford Fusion, white (default color) |
+| `ford-fusion-black` | Ford Fusion, black (color swatch) |
+| `toyota-prius-v` | Toyota Prius v hybrid |
+| `ford-edge` | Ford Edge SUV |
+| `dodge-grand-caravan` | Dodge Grand Caravan minivan |
+| `ford-transit` | Ford Transit cargo van |
+
+Wide photos (about 16:10) look best. Vehicle names and specs are in `index.html` and `vehicles.html`.
+
 ## Forms
 
 The rental application (home page) and the contact form open a pre-filled email to `email` by default. To receive submissions directly in your inbox, create a free form at [Formspree](https://formspree.io) and paste its endpoint into `formEndpoint` in `config.js`.
@@ -46,7 +61,6 @@ In the GitHub repo go to **Settings → Pages**, choose **Deploy from a branch**
 - [ ] Confirm the phone number: the site uses (951) 638-3785; nukarco.us also lists (951) 461-5195
 - [ ] Confirm the areas served list
 - [ ] Terms & Privacy link to nukarco.us (dealership pages) — add rental-specific terms
-- [ ] Replace the vehicle illustrations with real photos
 - [ ] Have counsel review the FAQ wording on insurance and commercial use
 - [ ] Add driver reviews once you have real ones
 - [ ] Set up `formEndpoint` so applications arrive without relying on the driver's email app

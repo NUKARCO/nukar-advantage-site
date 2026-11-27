@@ -442,3 +442,21 @@ footer .areas-list{display:flex;flex-wrap:wrap;gap:6px 14px}
   .mbar .call{border-color:var(--line-2);color:#fff;background:var(--field)}
   body{padding-bottom:76px}
 }
+
+/* Vehicle photos */
+.vehicle .pic .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;opacity:0;transition:opacity .3s}
+.vehicle .pic .photo.crop-bars{transform:scale(1.15)}
+.vehicle .pic{overflow:hidden}
+.vehicle .pic.has-photo{background:linear-gradient(180deg,#f4f4f5,#d9dadd)}
+.vehicle .pic.has-photo .photo{opacity:1}
+.vehicle .pic.has-photo svg,.vehicle .pic.has-photo::after,.vehicle .pic.has-photo .num{display:none}
+.vehicle .badges{z-index:2}
+.vehicle .badges .badge{box-shadow:0 4px 14px -4px rgba(0,0,0,.5)}
+.swatches{display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--steel);font-weight:700}
+.swatches .sw{width:22px;height:22px;border-radius:50%;background:var(--c);border:2px solid var(--steel-dk);cursor:pointer;padding:0;transition:box-shadow .2s}
+.swatches .sw.on{box-shadow:0 0 0 2px var(--panel),0 0 0 4px var(--red-hot)}
+.ask-card{background:linear-gradient(160deg,var(--red-soft),var(--panel));border-color:var(--red-deep)}
+.ask-card .body{border-top:0;align-content:center;padding:34px 30px}
+.ask-card h3{font-size:34px}
+.ask-card p{color:var(--steel-lt)}
+.ask-card .foot{justify-content:flex-start}

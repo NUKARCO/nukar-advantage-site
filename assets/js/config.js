@@ -14,9 +14,11 @@ window.SITE = {
 
   // Weekly rates, e.g. "$289". Blank = "Call for rate".
   priceFrom:    "",
-  priceSedan:   "",
-  priceHybrid:  "",
-  priceVan:     "",
+  priceSedan:   "",   // Ford Fusion
+  priceHybrid:  "",   // Toyota Prius v
+  priceSuv:     "",   // Ford Edge
+  priceMinivan: "",   // Dodge Grand Caravan
+  priceVan:     "",   // Ford Transit
 
   legalName:    "NUKAR COMPANY, INC",
   termsUrl:     "https://nukarco.us/terms-and-conditions",

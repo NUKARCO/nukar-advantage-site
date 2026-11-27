@@ -32,6 +32,24 @@
   const map = document.querySelector("[data-cfg-map]");
   if (map && S.address) map.src = "https://www.google.com/maps?output=embed&q=" + encodeURIComponent(S.address);
 
+  // Vehicle photos: assets/img/vehicles/<name>.jpg|.jpeg|.png|.webp
+  // Falls back to the illustration if no photo file is found.
+  const EXTS = [".jpg", ".jpeg", ".png", ".webp"];
+  function loadPhoto(img, base) {
+    const pic = img.parentElement;
+    let i = 0;
+    img.onload = () => pic.classList.add("has-photo");
+    img.onerror = () => { if (++i < EXTS.length) img.src = base + EXTS[i]; else pic.classList.remove("has-photo"); };
+    img.src = base + EXTS[0];
+  }
+  document.querySelectorAll("img[data-photo]").forEach(img => loadPhoto(img, img.dataset.photo));
+  document.querySelectorAll(".swatches .sw").forEach(sw => sw.addEventListener("click", () => {
+    const card = sw.closest(".vehicle"), img = card.querySelector("img[data-photo]");
+    card.querySelectorAll(".sw").forEach(b => { b.classList.toggle("on", b === sw); b.setAttribute("aria-pressed", b === sw); });
+    img.alt = sw.dataset.alt;
+    loadPhoto(img, sw.dataset.photo);
+  }));
+
   const yr = document.getElementById("yr");
   if (yr) yr.textContent = new Date().getFullYear();
 
