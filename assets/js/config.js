@@ -15,6 +15,7 @@ window.SITE = {
   // Weekly rates, e.g. "$289". Blank = "Call for rate".
   priceFrom:    "",
   priceSedan:   "",   // Ford Fusion
+  priceCompact: "",   // Toyota Corolla
   priceHybrid:  "",   // Toyota Prius v
   priceSuv:     "",   // Ford Edge
   priceMinivan: "",   // Dodge Grand Caravan

@@ -444,10 +444,13 @@ footer .areas-list{display:flex;flex-wrap:wrap;gap:6px 14px}
 }
 
 /* Vehicle photos */
+.vehicle .pic .photo[src*="ford-fusion-black"]{transform:scale(1.6);transform-origin:52% 50%}
+.vehicle .pic .photo[src*="ford-edge"]{transform:scale(.94)}
+.vehicle .pic.has-photo{background:#fff}
 .vehicle .pic .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;opacity:0;transition:opacity .3s}
 .vehicle .pic .photo.crop-bars{transform:scale(1.15)}
 .vehicle .pic{overflow:hidden}
-.vehicle .pic.has-photo{background:linear-gradient(180deg,#f4f4f5,#d9dadd)}
+
 .vehicle .pic.has-photo .photo{opacity:1}
 .vehicle .pic.has-photo svg,.vehicle .pic.has-photo::after,.vehicle .pic.has-photo .num{display:none}
 .vehicle .badges{z-index:2}
