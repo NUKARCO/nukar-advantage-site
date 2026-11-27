@@ -1,0 +1,86 @@
+(function () {
+  const S = window.SITE || {};
+  const digits = (S.phone || "").replace(/[^\d+]/g, "");
+  const vals = Object.assign({}, S, {
+    phoneLink: digits ? "tel:" + digits : "#",
+    emailLink: (S.email || "").includes("@") ? "mailto:" + S.email : "#",
+    mapLink: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(S.address || ""),
+    termsLink: S.termsUrl, privacyLink: S.privacyUrl, mainSiteLink: S.mainSite
+  });
+
+  // Fill [data-cfg] text and links
+  document.querySelectorAll("[data-cfg]").forEach(el => {
+    const k = el.dataset.cfg, v = vals[k];
+    if (v === undefined || v === null) return;
+    if (/Link$/.test(k)) {
+      el.setAttribute("href", v);
+      if (/^https?:/.test(v)) { el.target = "_blank"; el.rel = "noopener"; }
+      return;
+    }
+    el.textContent = v;
+  });
+
+  // Prices: show the number, or "Call for rate" when blank
+  document.querySelectorAll("[data-price]").forEach(el => {
+    const v = (S[el.dataset.price] || "").trim();
+    const amt = el.querySelector(".amt");
+    if (v) { amt.textContent = v; el.classList.remove("ask"); }
+    else { amt.textContent = "Call for rate"; el.classList.add("ask"); }
+  });
+
+  // Map embed (contact page)
+  const map = document.querySelector("[data-cfg-map]");
+  if (map && S.address) map.src = "https://www.google.com/maps?output=embed&q=" + encodeURIComponent(S.address);
+
+  const yr = document.getElementById("yr");
+  if (yr) yr.textContent = new Date().getFullYear();
+
+  // Mobile menu
+  const btn = document.querySelector(".menu-btn"), links = document.getElementById("links");
+  if (btn && links) {
+    btn.addEventListener("click", () => { const o = links.classList.toggle("open"); btn.setAttribute("aria-expanded", o); });
+    links.querySelectorAll("a").forEach(a => a.addEventListener("click", () => { links.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); }));
+  }
+
+  // Forms: POST to SITE.formEndpoint when set, otherwise open a pre-filled email
+  document.querySelectorAll("form[data-form]").forEach(form => {
+    const fine = form.querySelector(".fine");
+    if (S.formEndpoint && fine) fine.textContent = "Your information is only used to respond to your request. It is never sold.";
+    const thanks = form.querySelector(".thanks");
+
+    form.addEventListener("submit", async e => {
+      e.preventDefault();
+      const req = [...form.querySelectorAll("[required]")];
+      const bad = req.filter(f => !f.value.trim() || (f.type === "email" && !/^\S+@\S+\.\S+$/.test(f.value)));
+      req.forEach(f => f.style.borderColor = bad.includes(f) ? "var(--red-hot)" : "");
+      if (bad.length) { bad[0].focus(); return; }
+
+      const data = Object.fromEntries(new FormData(form));
+      data.sms = data.sms ? "Yes" : "No";
+      const subject = form.dataset.form + " — " + (data.name || "");
+      const submit = form.querySelector("[type=submit]");
+
+      if (S.formEndpoint) {
+        submit.disabled = true;
+        try {
+          const r = await fetch(S.formEndpoint, {
+            method: "POST", headers: { "Accept": "application/json", "Content-Type": "application/json" },
+            body: JSON.stringify(Object.assign({ _subject: subject }, data))
+          });
+          if (!r.ok) throw new Error(r.status);
+          form.reset();
+          if (thanks) thanks.style.display = "block";
+        } catch (err) {
+          alert("Sorry — that didn't go through. Please call us at " + S.phone + ".");
+        } finally { submit.disabled = false; }
+        return;
+      }
+
+      const labels = { name: "Name", phone: "Phone", city: "City", email: "Email", platform: "Drives for",
+        vehicle: "Vehicle wanted", topic: "Topic", message: "Message", sms: "SMS consent" };
+      const body = Object.keys(data).map(k => (labels[k] || k) + ": " + (data[k] || "-")).join("\n");
+      location.href = "mailto:" + S.email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+      if (thanks) thanks.style.display = "block";
+    });
+  });
+})();
