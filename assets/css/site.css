@@ -542,7 +542,7 @@ header.nav::after{opacity:1}
 .hero .stage{display:grid;align-content:end}
 .hero .board{position:relative;top:auto;right:auto;margin-left:auto;width:min(280px,62%)}
 .page-hero .hero-photo{position:absolute;right:-6%;top:-20%;width:min(560px,50vw);aspect-ratio:600/700;display:grid;place-items:center;pointer-events:none}
-.page-hero .hero-photo img{width:105%;max-width:none;height:auto;opacity:.38;mix-blend-mode:multiply;filter:none;
+.page-hero .hero-photo img{width:96%;max-width:none;height:auto;opacity:.38;mix-blend-mode:multiply;filter:none;transform:translateX(-60px);
   -webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent 100%);mask-image:radial-gradient(closest-side,#000 55%,transparent 100%)}
 .page-hero .wrap{z-index:1}
 @media (max-width:980px){.hero-photo{width:100vw;right:-20%;top:auto;bottom:0}.hero-photo img{opacity:.3}}
