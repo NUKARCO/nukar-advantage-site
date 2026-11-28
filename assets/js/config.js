@@ -5,12 +5,12 @@
    (Office hours tables are edited directly in the HTML pages.)
    ================================================================= */
 window.SITE = {
-  phone:        "(951) 638-3785",        // alternate line on nukarco.us: (951) 461-5195
-  email:        "service.nukarco@gmail.com",
+  phone:        "(800) 774-4946",
+  email:        "service@nukarco.com",
   address:      "38372 Innovation Ct #103, Murrieta, CA 92563",
   city:         "Murrieta, CA",
   serviceArea:  "Murrieta & the Inland Empire",
-  hoursShort:   "Mon, Tue, Thu, Fri 10–5 · Sun 1–5",
+  hoursShort:   "Mon–Fri 10–5 · Sun 1–5",
 
   // Weekly rates, e.g. "$289". Blank = "Call for rate".
   priceFrom:    "",

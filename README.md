@@ -59,7 +59,6 @@ In the GitHub repo go to **Settings → Pages**, choose **Deploy from a branch**
 ## Before launch
 
 - [ ] Fill in weekly prices in `config.js`
-- [ ] Confirm the phone number: the site uses (951) 638-3785; nukarco.us also lists (951) 461-5195
 - [ ] Confirm the areas served list
 - [ ] Terms & Privacy link to nukarco.us (dealership pages) — add rental-specific terms
 - [ ] Have counsel review the FAQ wording on insurance and commercial use
