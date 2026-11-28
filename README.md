@@ -32,7 +32,7 @@ Put photos in `assets/img/vehicles/` with these names (`.jpg`, `.jpeg`, `.png` o
 | `ford-fusion-white` | Ford Fusion, white (default color) |
 | `ford-fusion-black` | Ford Fusion, black (color swatch) |
 | `toyota-corolla` | Toyota Corolla |
-| `toyota-prius-v` | Toyota Prius v hybrid (photo still needed) |
+| `toyota-prius` | Toyota Prius hybrid |
 | `ford-edge` | Ford Edge SUV |
 | `dodge-grand-caravan` | Dodge Grand Caravan minivan |
 | `ford-transit` | Ford Transit cargo van |

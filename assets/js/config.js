@@ -16,7 +16,7 @@ window.SITE = {
   priceFrom:    "",
   priceSedan:   "",   // Ford Fusion
   priceCompact: "",   // Toyota Corolla
-  priceHybrid:  "",   // Toyota Prius v
+  priceHybrid:  "",   // Toyota Prius
   priceSuv:     "",   // Ford Edge
   priceMinivan: "",   // Dodge Grand Caravan
   priceVan:     "",   // Ford Transit
