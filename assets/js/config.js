@@ -22,8 +22,8 @@ window.SITE = {
   priceVan:     "",   // Ford Transit
 
   legalName:    "NUKAR COMPANY, INC",
-  termsUrl:     "https://nukarco.us/terms-and-conditions",
-  privacyUrl:   "https://nukarco.us/privacy-policy",
+  termsUrl:     "terms.html",
+  privacyUrl:   "privacy.html",
   mainSite:     "https://nukarco.us",
 
   // Optional: paste a Formspree (or similar) endpoint to receive form

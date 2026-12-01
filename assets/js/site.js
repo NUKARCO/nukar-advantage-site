@@ -74,7 +74,16 @@
       if (bad.length) { bad[0].focus(); return; }
 
       const data = Object.fromEntries(new FormData(form));
-      data.sms = data.sms ? "Yes" : "No";
+      // A2P 10DLC: keep a record of SMS consent (what was agreed to, when, where)
+      const optin = form.querySelectorAll(".sms-optin .consent span");
+      data.sms_service = data.sms_service ? "Yes" : "No";
+      data.sms_marketing = data.sms_marketing ? "Yes" : "No";
+      if (data.sms_service === "Yes" || data.sms_marketing === "Yes") {
+        data.sms_consent_text = [...optin].filter((el, i) => (i === 0 ? data.sms_service : data.sms_marketing) === "Yes")
+          .map(el => el.textContent.replace(/\s+/g, " ").trim()).join(" | ");
+        data.sms_consent_time = new Date().toISOString();
+        data.sms_consent_page = location.href;
+      }
       const subject = form.dataset.form + " — " + (data.name || "");
       const submit = form.querySelector("[type=submit]");
 
@@ -95,7 +104,9 @@
       }
 
       const labels = { name: "Name", phone: "Phone", city: "City", email: "Email", platform: "Drives for",
-        vehicle: "Vehicle wanted", topic: "Topic", message: "Message", sms: "SMS consent" };
+        vehicle: "Vehicle wanted", topic: "Topic", message: "Message",
+        sms_service: "SMS consent — rental/account texts", sms_marketing: "SMS consent — promotional texts",
+        sms_consent_text: "SMS consent language shown", sms_consent_time: "SMS consent timestamp", sms_consent_page: "SMS consent page" };
       const body = Object.keys(data).map(k => (labels[k] || k) + ": " + (data[k] || "-")).join("\n");
       location.href = "mailto:" + S.email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
       if (thanks) thanks.style.display = "block";

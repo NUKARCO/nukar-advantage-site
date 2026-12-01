@@ -64,3 +64,15 @@ In the GitHub repo go to **Settings → Pages**, choose **Deploy from a branch**
 - [ ] Have counsel review the FAQ wording on insurance and commercial use
 - [ ] Add driver reviews once you have real ones
 - [ ] Set up `formEndpoint` so applications arrive without relying on the driver's email app
+
+## A2P 10DLC (text messaging) compliance
+
+Added November 30, 2026. For carrier registration of your texting number:
+
+- **Privacy Policy URL:** https://nukarco.github.io/nukar-advantage-site/privacy.html
+- **Terms & Conditions URL:** https://nukarco.github.io/nukar-advantage-site/terms.html (SMS section: `terms.html#sms`)
+- **Opt-in location:** the "Text messages (optional)" checkboxes at the bottom of the Rental request form (home page, `#apply`) and the Contact form (`contact.html`). Both are unchecked by default and optional.
+- **Brand:** NUKAR COMPANY, INC, doing business as NUKAR ADVANTAGE.
+- **Program name:** NUKAR ADVANTAGE Rental Alerts.
+- Consent wording, timestamp and page are included in every form submission. Keep these records.
+- If you change what you text people about, how often, or the opt-in wording, update the forms, `terms.html` and your campaign registration together so they match.
