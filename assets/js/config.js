@@ -8,6 +8,8 @@ window.SITE = {
   phone:        "(800) 774-4946",
   email:        "service@nukarco.com",
   address:      "38372 Innovation Ct #103, Murrieta, CA 92563",
+  registeredAddress: "363 W 6th St Ste 10, San Bernardino, CA 92401",
+  phoneDirect:  "(951) 587-1326",
   city:         "Murrieta, CA",
   serviceArea:  "Murrieta & the Inland Empire",
   hoursShort:   "Mon–Fri 10–5 · Sun 1–5",

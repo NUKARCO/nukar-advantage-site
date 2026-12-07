@@ -3,6 +3,7 @@
   const digits = (S.phone || "").replace(/[^\d+]/g, "");
   const vals = Object.assign({}, S, {
     phoneLink: digits ? "tel:" + digits : "#",
+    phoneDirectLink: S.phoneDirect ? "tel:" + S.phoneDirect.replace(/[^\d+]/g, "") : "#",
     emailLink: (S.email || "").includes("@") ? "mailto:" + S.email : "#",
     mapLink: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(S.address || ""),
     termsLink: S.termsUrl, privacyLink: S.privacyUrl, mainSiteLink: S.mainSite
